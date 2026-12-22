@@ -14,7 +14,11 @@
     "resolveJsonModule": true,
     "types": ["vitest/globals", "node"],
     "baseUrl": ".",
-    "paths": { "@viewer/*": ["../viewer/src/*"] }
+    "paths": {
+      "@viewer/*": ["../viewer/src/*"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
+    }
   },
   "include": ["src", "tests", "vite.config.ts", "../viewer/src/theme.ts", "../viewer/src/media.ts"]
 }

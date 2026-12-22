@@ -244,7 +244,9 @@ REID_PAIRS = (
 )
 
 
-def _reid_rule(datasets: list[dict[str, Any]], raw: dict[str, list[dict[str, Any]]]) -> dict:
+def _reid_rule(
+    datasets: list[dict[str, Any]], raw: dict[str, list[dict[str, Any]]]
+) -> dict[str, Any]:
     """Per dataset: tracker + re-ID vs the same tracker + re-ID + visibility rule (raw values)."""
     pairs = []
     for base, ours, family in REID_PAIRS:

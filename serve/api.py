@@ -33,7 +33,7 @@ import threading
 import time
 import uuid
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, cast
 
 from fastapi import APIRouter, File, Form, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
@@ -280,7 +280,9 @@ class Service:
             out = d / "first_frame.jpg"
             if out.exists():
                 return out
-            cap = open_capture(self.raw_path(clip_id))
+            raw = self.raw_path(clip_id)
+            assert raw is not None  # for uploads raw_path returns a path or raises 410
+            cap = open_capture(raw)
             try:
                 ok, img = cap.read()
             finally:
@@ -451,7 +453,7 @@ class Service:
             detector=det,
             stride=stride,
             max_frames=tracked,
-            gate=tuple(gate) if gate else None,
+            gate=cast("tuple[float, float, float, float]", tuple(gate)) if gate else None,
             event_styling=clip["event_styling"],
             hysteresis_px=float(clip.get("hysteresis_px", 10.0)),
         )

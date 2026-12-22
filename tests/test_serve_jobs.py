@@ -749,9 +749,7 @@ def test_raw_upload_is_kept_when_its_job_fails_so_retry_works(
     assert job["status"] == "failed"
     assert raw.exists()
     monkeypatch.setattr("serve.api.run_video", real_run)
-    retry = wait(
-        c, c.post("/api/jobs", json={"clip_id": up["id"], "reuse": False}).json()["id"]
-    )
+    retry = wait(c, c.post("/api/jobs", json={"clip_id": up["id"], "reuse": False}).json()["id"])
     assert retry["status"] == "succeeded", retry
     assert not raw.exists()  # privacy: drop the original only after a successful job
 
