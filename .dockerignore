@@ -8,6 +8,7 @@
 !deploy/
 !configs/
 !docs/results/
+!docs/evaluation.md
 !viewer/
 !web/
 viewer/node_modules/

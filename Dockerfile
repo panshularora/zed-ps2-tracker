@@ -19,6 +19,9 @@ WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY viewer/src/ /src/viewer/src/
+# committed results and replays the build bundles for offline use (web/vite.config.ts)
+COPY viewer/data/ /src/viewer/data/
+COPY docs/ /src/docs/
 COPY web/ ./
 RUN npm run build
 
