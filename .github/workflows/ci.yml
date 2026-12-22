@@ -1,10 +1,5 @@
 # CI for zed-ps2-tracker.
 #
-# NOTE: this file lives in docs/ci/ because the token used to create the repo lacks the `workflow`
-# scope. To enable it, add it through the GitHub UI as .github/workflows/ci.yml
-# (Add file -> Create new file -> paste), or `git mv docs/ci/github-actions.yml .github/workflows/ci.yml`
-# from a machine whose credentials have the `workflow` scope.
-#
 # Jobs: `check` (ruff, mypy, pytest), `web` (eslint, tsc, vitest, vite build for web/ and the
 # MOT17 viewer), `regression` (MOT17 smoke numbers with TrackEval), `docker` (builds both images).
 name: ci
@@ -24,6 +19,8 @@ jobs:
         run: |
           uv venv -p 3.11 .venv
           uv pip install -p .venv -e ".[dev]"
+      - name: ffmpeg (the serve tests write blurred clips)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: make check (ruff, mypy --strict tracker/, pytest)
         run: make check
 
