@@ -49,7 +49,7 @@ $$
 $K$ is computed through a Cholesky solve rather than an explicit inverse. For tracks that are
 not currently matched (LOST), the size velocities $\dot w, \dot h$ are zeroed before predicting,
 so an unobserved box does not grow or shrink without bound. ByteTrack itself uses DeepSORT's
-`xyah` state; the difference is listed in [decisions.md](decisions.md#adr-004).
+`xyah` state; the difference is listed in [decisions.md](decisions.md#adr-004-xywh-kalman-filter-bot-sort-for-every-tracker-including-the-bytetrack-baseline).
 
 ## 2. Costs
 
