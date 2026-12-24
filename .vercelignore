@@ -1,11 +1,10 @@
 .venv
 **/.venv
 **/node_modules
-data
+/data
 dashboard/node_modules
 web/node_modules
 viewer/node_modules
-frontend or the dashbaord content
 *.pyc
 **/__pycache__
 .git
